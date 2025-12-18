@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0px;
+      padding: 0px;
+      box-sizing: border-box;
+      font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(-45deg, #020043, #4f08e1, #4d8ffb, #ca33ff, cyan, lime);
+      background-size: 400% 400%;
+      animation: gradientFlow 15s ease infinite;
+      color: lavender;
+      font-family: 'Orbitron', sans-serif;
+      min-height: 100vh;
+      background-attachment: fixed;
+    }
+
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #top {
+      display: flex;
+      align-items: center;
+      gap: 80px;
+      background-color: #000;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    #top img.logo {
+      height: 80px;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 0 12px 2px aqua;
+      background-color: #111;
+      height: 40px;
+    }
+
+    .search-bar select,
+    .search-bar input[type="text"],
+    .search-bar button {
+      font-family: 'Orbitron', sans-serif;
+      border: none;
+      outline: none;
+    }
+
+    .search-bar select {
+      background-color: #111;
+      color: aqua;
+      padding: 10px;
+      width: 80px;
+    }
+
+    .search-bar input[type="text"] {
+      padding: 10px 20px;
+      background-color: transparent;
+      color: white;
+      width: 250px;
+    }
+
+    .search-bar button {
+      background-color: transparent;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    .search-bar button:hover {
+      transform: scale(1.2);
+      transition: 1s;
+    }
+
+    .search-bar img {
+      height: 20px;
+    }
+
+    #top img.cart-icon {
+      height: 50px;
+      margin-left: 10px;
+    }
+
+    .products-section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .products-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff;
+    }
+
+    .products-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      margin-top: 55px;
+      margin-bottom: 55px;
+    }
+
+    .product-card {
+      background-color: #111;
+      border: 2px solid #0ff;
+      padding: 20px;
+      width: 220px;
+      box-shadow: 0 0 12px aqua;
+      transition: transform 0.3s ease, border-radius 0.3s ease;
+      border-radius: 0;
+      text-align: center;
+    }
+
+    .product-card:hover {
+      transform: scale(1.05);
+      border-radius: 20px;
+    }
+
+    .product-image-carousel {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+      border-radius: 12px;
+    }
+
+    .product-image-carousel img,
+    .product-image-carousel iframe {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+
+    .product-image-carousel img {
+      display: none;
+    }
+
+    .product-image-carousel img:first-child {
+      display: block;
+    }
+
+    .product-image-carousel iframe {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .product-card:hover .product-image-carousel iframe {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .product-card:hover .product-image-carousel img {
+      opacity: 0;
+    }
+
+    img.back {
+      z-index: -1;
+      margin-top: -1000px;
+      width: 100%;
+      position: absolute;
+    }
+
+    .product-card:hover {
+  transform: scale(1.05);
+  border-radius: 20px;
+  animation: rainbow-border 3s infinite;
+}
+
+@keyframes rainbow-border {
+  0% { border-color: red; box-shadow: 0 0 12px red; }
+  14% { border-color: orange; box-shadow: 0 0 12px orange; }
+  28% { border-color: yellow; box-shadow: 0 0 12px yellow; }
+  42% { border-color: green; box-shadow: 0 0 12px green; }
+  57% { border-color: cyan; box-shadow: 0 0 12px cyan; }
+  71% { border-color: blue; box-shadow: 0 0 12px blue; }
+  85% { border-color: violet; box-shadow: 0 0 12px violet; }
+  100% { border-color: red; box-shadow: 0 0 12px red; }
+}
+
+#hits{
+  display: inline-flex;
+}
+.Allin{
+  background-color: rgba( 0, 0, 0, 0.4);
+  display: flex;
+}
+.mid{
+  background-color: rgba( 255, 255, 255, 0.4);
+  display: flex;
+}
+h2{
+  color:#000 
+}
+  </style>
+</head>
+<body>
+
+  <div id="top">
+    <img src="home 2.svg" style="height: 60px;"> 
+    <img src="yes Nexor 2.png" class="logo" alt="Nexora Logo">
+
+    <div class="search-bar">
+        <select>
+          <option disabled selected>All</option>
+          <option>🌎 All chatagoris</option>
+          <option>🔋 Electronics & Gadgets</option>
+          <option>🤖 AI Devices & Robots</option>
+          <option>👕 Smart Fashion & Wearables</option>
+          <option>💻 Computers & Accessories</option>
+          <option>📱 Phones & Tablets</option>
+          <option>🎮 Gaming & VR</option>
+          <option>🚗 Smart Vehicles & Drones</option>
+          <option>🏠 Home Automation</option>
+          <option>🧬 Health & BioTech</option>
+          <option>🌌 Space-Themed Decor</option>
+          <option>🎁 Tech Gifts & Accessories</option>
+          <option>🛒 Daily Tech Deals</option>
+        </select>
+        <input type="text" placeholder="Search in Nexora">
+        <button><img src="search.png" alt="Search"></button>
+      </div>
+
+      <img src="cart.png" class="cart-icon" alt="Cart">
+      <span id="mode" onload="Show()"></span>
+      <img src="menu.png" style="height: 60px;" alt="Menu">
+  </div>
+
+<div class="Allin">
+<h2 class="title" style="margin-top:3px; margin-left: 5px;    animation: rainbow-glow 2s infinite;">This Month's Best Seller</h2>
+
+  <div class="products-container">
+    <div class="product-card">
+      <div class="product-image-carousel">
+        <img src="emo main.jpg" alt="Emo">
+        <img src="emo 1.jpg" alt="Emo 1">
+        <img src="emo 2.jpg" alt="Emo 2">
+        <iframe src="https://www.youtube.com/embed/abqUMxj-1WI?si=mfe5DzTjNRoffVU2" allowfullscreen></iframe>
+      </div>
+      <h3>Emo</h3>
+      <p>$8999.99</p>
+    </div>
+
+
+    <div class="product-card">
+      <div class="product-image-carousel">
+        <img src="apple wartch.avif" alt="Apple Watch">
+        <img src="apple 2.webp" alt="Apple 2">
+        <img src="apple 3.webp" alt="Apple 3">
+        <img src="apple 4.webp" alt="Apple 4">
+        <iframe src="https://www.youtube.com/embed/e6T34u51MaA?si=cBsIQBPya_xGCPrQ" allowfullscreen></iframe>
+      </div>
+      <h3>Apple Watch</h3>
+      <p>$329.99</p>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image-carousel">
+        <img src="iphone 16.webp" alt="iPhone 16">
+        <img src="iphone 2.webp" alt="iPhone 16 Alt">
+        <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+      </div>
+      <h3>Color:<img src="pink 2.webp" style="height: 50px; width: 50px; border-radius: 50%;"><img src="teal.webp" style="height: 50px;width: 50px;border-radius: 50%;"><source></h3>
+      <h3>iPhone 16</h3>
+      <p>$599.99</p>
+    </div>
+
+  <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="pink.webp" alt="iPhone 16">
+      <img src="pink 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3></h3>
+    <p>iphone pink</p>
+    <p>$399.99</p>
+  </div>
+
+
+  <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="teal.webp" alt="iPhone 16">
+      <img src="teal2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3></h3>
+    <p>iphone teal</p>
+    <p>$999.99</p>
+  </div>
+  </div>
+</div>
+
+
+<div class="mid" >
+<h2 class="title" style="margin-top:3px; margin-left: 5px;display: flex;">Durga Puja Best Sells</h2>
+<div class="products-container" style="margin-top: 20px;">
+  <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+   <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+</div>
+</div>
+
+<div class="Allin">
+<h2 class="title" style="margin-top:3px; margin-left: 5px;    animation: rainbow-glow 2s infinite;">Best Deals</h2>
+  <div class="products-container">
+    <div class="product-card">
+      <div class="product-image-carousel">
+        <img src="emo main.jpg" alt="Emo">
+        <img src="emo 1.jpg" alt="Emo 1">
+        <img src="emo 2.jpg" alt="Emo 2">
+        <iframe src="https://www.youtube.com/embed/abqUMxj-1WI?si=mfe5DzTjNRoffVU2" allowfullscreen></iframe>
+      </div>
+      <h3>Emo</h3>
+      <p style="text-decoration: line-through;font-family:cursive">$8999.99</p>
+      <p>$8999.99</p>'Michroma', sans-serif
+    </div>
+
+    <div class="product-card">
+      <div class="product-image-carousel">
+        <img src="apple wartch.avif" alt="Apple Watch">
+        <img src="apple 2.webp" alt="Apple 2">
+        <img src="apple 3.webp" alt="Apple 3">
+        <img src="apple 4.webp" alt="Apple 4">
+        <iframe src="https://www.youtube.com/embed/e6T34u51MaA?si=cBsIQBPya_xGCPrQ" allowfullscreen></iframe>
+      </div>
+      <h3>Apple Watch</h3>
+      <p>$329.99</p>
+    </div>
+<div class="product-card">
+  <div class="product-image-carousel" id="carousel">
+    <img src="iphone 16.webp" alt="iPhone 16">
+    <img src="iphone 2.webp" alt="iPhone 16 Alt">
+    <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+  </div>
+  <img src="pink 2.webp" style="height: 50px; width: 50px; margin-right: 20px; margin-top: 5px;" onclick="pink()">
+  <img src="teal.webp" style="height: 50px; width: 50px;" onclick="teal()">
+<h3>iPhone 16</h3>
+  <p>$599.99</p>
+</div>
+
+<script>
+    function pink() {
+      document.getElementById("carousel").innerHTML = `
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="pink.webp" alt="iPhone 16">
+      <img src="pink 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3></h3>
+    <p>iphone pink</p>
+    <p>$399.99</p>
+  </div>
+    `;
+    }
+
+    function teal() {
+      document.getElementById("carousel").innerHTML = `
+      <div class="product-image-carousel" id="carousel">
+      <img src="teal.webp" alt="iPhone 16">
+      <img src="teal2.webp" alt="iPhone 16 Alt">
+    </div>
+    `;
+    }
+</script>
+
+  
+
+
+  <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="teal.webp" alt="iPhone 16">
+      <img src="teal2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3></h3>
+    <p>iphone teal</p>
+    <p>$999.99</p>
+  </div>
+</div>
+</div>
+
+<div class="mid" >
+<h2 class="title" style="margin-top:3px; margin-left: 5px;display: flex;">Durga Puja Best Sells</h2>
+<div class="products-container" style="margin-top: 20px;">
+  <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+
+    <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+
+   <div class="product-card">
+    <div class="product-image-carousel">
+      <img src="iphone 16.webp" alt="iPhone 16">
+      <img src="iphone 2.webp" alt="iPhone 16 Alt">
+      <iframe src="https://www.youtube.com/embed/GDlkCkcIqTs?si=_NLfiDT4akL6hB7m" allowfullscreen></iframe>
+    </div>
+    <h3>iPhone 16</h3>
+    <p>$599.99</p>
+  </div>
+</div>
+</div>
+
+
+<img class="back" src="wave.webp">
+
+<script>
+    const carousels = document.querySelectorAll('.product-image-carousel');
+
+    carousels.forEach(carousel => {
+      const images = carousel.querySelectorAll('img');
+      let index = 0;
+
+      setInterval(() => {
+        images.forEach(img => img.style.display = 'none');
+        index = (index + 1) % images.length;
+        images[index].style.display = 'block';
+      }, 3000);
+    });
+
+  const Mode = document.getElementById("mode");
+  let toggle = true;
+
+  setInterval(() => {
+    Mode.innerHTML = toggle
+      ? '<img src="pink.webp" style="height: 50px;">'
+      : '<img src="pink 2.webp" style="height: 50px;">';
+    toggle = !toggle;
+  }, 500);
+</script>
+
+</html>
